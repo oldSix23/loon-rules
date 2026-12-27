@@ -1,13 +1,14 @@
 #!name=通用 Cookie 抓取
-#!desc=捕获目标域名请求头 Cookie，本地通知+持久化存储，同域名未变不重复通知。cookie 是登录凭证，抓完关闭插件并删除通知。改目标域名后需同步改下方 [MitM] hostname。
+#!desc=捕获目标域名请求头 Cookie，尝试复制到剪贴板+脚本日志输出全文+本地通知。force 默认开（每次都通知方便重抓），关掉则同值去重。cookie 是登录凭证，抓完关闭插件并删除通知/日志。改目标域名后需同步改下方 [MitM] hostname。
 #!author=oldSix23
 #!homepage=https://github.com/oldSix23/loon-rules
 
 [Argument]
 domains = input,"*.gog.com",tag=目标域名（逗号分隔，支持 *. 前缀）
+force = switch,true,tag=每次都通知（关=同值去重）
 
 [Script]
-http-request ^https?:// script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/cookie-capture.js, timeout=10, argument={domains}, tag=Cookie抓取
+http-request ^https?:// script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/cookie-capture.js, timeout=10, argument={domains,force}, tag=Cookie抓取
 
 [MitM]
 hostname = *.gog.com
