@@ -1,0 +1,11 @@
+#!name=Readify 每日扭蛋
+#!desc=捕获 Readify 登录头（本地存储），每天 09:10 自动扭蛋直到次数用完。打开 App 即自动刷新登录信息。
+#!author=oldSix23
+#!homepage=https://github.com/oldSix23/loon-rules
+
+[Script]
+http-request ^https://readifyapp\.voiceclub\.cn/api/ script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/readify-daily.js, timeout=10, tag=Readify登录捕获
+cron "10 9 * * *" script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/readify-daily.js, timeout=120, tag=Readify每日扭蛋
+
+[MitM]
+hostname = readifyapp.voiceclub.cn
