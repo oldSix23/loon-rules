@@ -13,6 +13,10 @@ if (typeof $request !== 'undefined' && $request && $request.headers) {
     $done();
   } else {
     const headers = JSON.parse(raw);
+    headers['content-type'] = 'application/json';
+    headers['origin'] = 'https://readifyapp.voiceclub.cn';
+    headers['referer'] = 'https://readifyapp.voiceclub.cn/activity/check-in/christmas-lottery?immersive=1';
+    delete headers['content-length'];
     let count = 0;
     const maxDraws = 20;
     function draw() {
