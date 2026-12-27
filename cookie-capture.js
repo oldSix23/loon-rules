@@ -40,6 +40,13 @@
     var prev = "";
     try { prev = $persistentStore.read(key) || ""; } catch (e) {}
     if (!force && prev === cookie) { $done({}); return; }
+    // 频率限制：同域名 60 秒内只通知/写剪贴板一次，cookie 变化也受限，60 秒后下个请求再发。
+    var tsKey = key + ":ts";
+    var now = Date.now();
+    var lastTs = 0;
+    try { lastTs = parseInt($persistentStore.read(tsKey) || "0", 10) || 0; } catch (e) {}
+    if (now - lastTs < 60000) { $done({}); return; }
+    try { $persistentStore.write(String(now), tsKey); } catch (e) {}
     try { $persistentStore.write(cookie, key); } catch (e) {}
 
     // 脚本日志输出全文，通知复制不了时去日志里复制。

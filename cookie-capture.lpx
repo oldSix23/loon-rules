@@ -1,5 +1,5 @@
 #!name=通用 Cookie 抓取
-#!desc=捕获目标域名请求头 Cookie，尝试复制到剪贴板+脚本日志输出全文+本地通知。force 默认开（每次都通知方便重抓），关掉则同值去重。cookie 是登录凭证，抓完关闭插件并删除通知/日志。改目标域名后需同步改下方 [MitM] hostname。
+#!desc=捕获目标域名请求头 Cookie，尝试复制到剪贴板+脚本日志输出全文+本地通知，同域名 60 秒内只发一次。force 默认开（每次都通知方便重抓），关掉则同值去重。cookie 是登录凭证，抓完关闭插件并删除通知/日志。改目标域名后需同步改下方 [MitM] hostname。
 #!author=oldSix23
 #!homepage=https://github.com/oldSix23/loon-rules
 
