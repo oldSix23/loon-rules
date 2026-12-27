@@ -1,0 +1,9 @@
+#!name=Readify 接口抓取
+#!desc=抓取 Readify 签到/扭蛋接口结构，日志查看，不外发
+#!author=Muse
+
+[Script]
+Readify抓取 = type=http-request, pattern=^https://readifyapp\.voiceclub\.cn/, script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/readify-capture.js, requires-body=true, timeout=10, enable=true
+
+[MitM]
+hostname = readifyapp.voiceclub.cn
