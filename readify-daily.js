@@ -1,5 +1,6 @@
 // Readify 每日扭蛋：捕获登录头 + 定时扭蛋
 const KEY = 'readify_auth_headers';
+function uuid(){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c=='x'?r:(r&0x3|0x8)).toString(16);});}
 if (typeof $request !== 'undefined' && $request && $request.headers) {
   // 捕获模式：保存请求头（只存手机本地）
   try { $persistentStore.write(JSON.stringify($request.headers), KEY); } catch(e) {}
@@ -18,7 +19,7 @@ if (typeof $request !== 'undefined' && $request && $request.headers) {
       $httpClient.post({
         url: 'https://readifyapp.voiceclub.cn/api/campaigns/christmas/draws',
         headers: headers,
-        body: '{}'
+        body: JSON.stringify({requestId: uuid(), count: 1})
       }, (err, resp, data) => {
         if (err) {
           $notification.post('Readify 扭蛋', '请求失败', String(err));
