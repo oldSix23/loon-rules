@@ -4,6 +4,12 @@ function uuid(){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=
 if (typeof $request !== 'undefined' && $request && $request.headers) {
   // 捕获模式：保存请求头（只存手机本地）
   try { $persistentStore.write(JSON.stringify($request.headers), KEY); } catch(e) {}
+  try {
+    if ($request.method === 'POST' && $request.body) {
+      const seg = $request.url.split('?')[0].split('/').slice(-2).join('_');
+      $persistentStore.write(JSON.stringify({url:$request.url,headers:$request.headers,body:String($request.body)}), 'readify_last_POST_' + seg);
+    }
+  } catch(e) {}
   $done({});
 } else {
   // 定时模式
