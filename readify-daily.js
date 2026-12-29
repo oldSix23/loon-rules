@@ -1,4 +1,4 @@
-// Readify 每日扭蛋：捕获登录头 + 定时扭蛋
+// Readify 每日签到+扭蛋：捕获登录头 + 定时扭蛋
 const KEY = 'readify_auth_headers';
 function uuid(){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c=='x'?r:(r&0x3|0x8)).toString(16);});}
 if (typeof $request !== 'undefined' && $request && $request.headers) {
@@ -47,6 +47,18 @@ if (typeof $request !== 'undefined' && $request && $request.headers) {
         }
       });
     }
-    draw();
+    // 先签到，再扭蛋
+    const checkHeaders = Object.assign({}, headers);
+    checkHeaders['referer'] = 'https://readifyapp.voiceclub.cn/activity/check-in/7DayChallenge?immersive=1';
+    $httpClient.post({
+      url: 'https://readifyapp.voiceclub.cn/api/campaigns/streaks',
+      headers: checkHeaders,
+      body: JSON.stringify({campaignId: 'reading-streak-7d-202607'})
+    }, (err, resp, data) => {
+      let msg = '';
+      try { msg = JSON.parse(data).message || ''; } catch(e) {}
+      $notification.post('Readify 签到', err ? '请求失败' : ('HTTP ' + (resp && resp.status)), msg || String(err || ''));
+      draw();
+    });
   }
 }
