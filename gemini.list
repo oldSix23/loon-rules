@@ -10,3 +10,5 @@ DOMAIN-SUFFIX,gemini.google.com
 DOMAIN,generativelanguage.googleapis.com
 DOMAIN,bard.google.com
 DOMAIN,push.clients6.google.com
+DOMAIN,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,labs.google
