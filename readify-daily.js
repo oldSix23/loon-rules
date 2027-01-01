@@ -1,4 +1,4 @@
-// Readify 每日签到：捕获登录头 + 定时签到
+// Readify 每日签到：捕获登录头 + 定时签到（0-4分钟随机抖动）
 const KEY = 'readify_auth_headers';
 if (typeof $request !== 'undefined' && $request && $request.headers) {
   try { $persistentStore.write(JSON.stringify($request.headers), KEY); } catch(e) {}
@@ -10,11 +10,14 @@ if (typeof $request !== 'undefined' && $request && $request.headers) {
   } catch(e) {}
   $done({});
 } else {
-  const raw = $persistentStore.read(KEY);
-  if (!raw) {
-    $notification.post('Readify 签到', '未捕获登录信息', '请打开一次 Readify App 后再试');
-    $done();
-  } else {
+  const delay = Math.floor(Math.random() * 240000);
+  setTimeout(() => {
+    const raw = $persistentStore.read(KEY);
+    if (!raw) {
+      $notification.post('Readify 签到', '未捕获登录信息', '请打开一次 Readify App 后再试');
+      $done();
+      return;
+    }
     const headers = JSON.parse(raw);
     headers['content-type'] = 'application/json';
     headers['origin'] = 'https://readifyapp.voiceclub.cn';
@@ -30,5 +33,5 @@ if (typeof $request !== 'undefined' && $request && $request.headers) {
       $notification.post('Readify 签到', err ? '请求失败' : ('HTTP ' + (resp && resp.status)), msg || String(err || ''));
       $done();
     });
-  }
+  }, delay);
 }
