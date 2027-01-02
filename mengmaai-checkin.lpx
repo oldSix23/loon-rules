@@ -1,0 +1,11 @@
+#!name=萌马 AI 每日签到抽奖
+#!desc=每天 07:00 后随机 0–4 分钟自动签到。捕获脚本只匹配签到接口，不拦截频道连接。首次使用打开一次签到页捕获凭证。
+#!author=Muse
+#!homepage=https://mengmaai.pro/checkin
+
+[Script]
+http-request ^https://mengmaai\.pro/api/user/checkin$ script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/mengmaai-capture.js, timeout=10, requires-body=false, tag=萌马签到凭证捕获
+cron "0 7 * * *" script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/mengmaai-checkin.js, timeout=300, tag=萌马每日签到
+
+[MitM]
+hostname = mengmaai.pro
