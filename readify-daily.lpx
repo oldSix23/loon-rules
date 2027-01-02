@@ -5,7 +5,7 @@
 
 [Script]
 http-request ^https://readifyapp\.voiceclub\.cn/api/ script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/readify-daily.js, timeout=10, requires-body=true, tag=Readify登录捕获
-cron "0 7 * * *" script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/readify-daily.js, timeout=120, tag=Readify每日签到
+cron "0 7 * * *" script-path=https://raw.githubusercontent.com/oldSix23/loon-rules/main/readify-daily.js, timeout=300, tag=Readify每日签到
 
 [MitM]
 hostname = readifyapp.voiceclub.cn
